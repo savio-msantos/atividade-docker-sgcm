@@ -50,3 +50,11 @@ A demonstração de uso das ferramentas e tecnologias abordadas na capacitação
 - [Fluxo de Atendimento](https://github.com/webacademyufac/sgcmdocs#fluxo-de-atendimento)
 - [Diagrama de Classes](https://github.com/webacademyufac/sgcmdocs#diagrama-de-classes)
 - [Diagrama Entidade Relacionamento](https://github.com/webacademyufac/sgcmdocs#diagrama-entidade-relacionamento)
+
+### Conteúdo da Disciplina
+
+- [Texto de Referência](./docs) — Fundamentos teóricos: Frameworks JavaScript, TypeScript, Angular, componentes, roteamento, templates e comunicação com APIs REST.
+- [Tutorial](./docs/TUTORIAL.md) — Construção do front-end para funcionalidade de atendimento do SGCM.
+
+> [!NOTE]
+> Encontrou algum erro ou tem uma sugestão de melhoria no texto de referência ou no tutorial? Abra uma [issue](../../issues) ou envie um [pull request](../../pulls).
