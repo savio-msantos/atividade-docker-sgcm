@@ -2,7 +2,7 @@
 
 Tutorial prático para construção do front-end da funcionalidade de agendamento e atendimento do SGCM (Sistema de Gerenciamento de Clínica Médica) com Angular.
 
-O foco é nas telas de listagem e formulário de agendamento (`AgendaList` e `AgendaForm`) e na listagem de atendimento (`AtendimentoList`), cobrindo toda a progressão de conceitos: componentes, roteamento, templates, comunicação HTTP e interceptadores.
+O foco é nas telas de listagem e formulário de agendamento (`AgendaList` e `AgendaForm`), cobrindo toda a progressão de conceitos: componentes, roteamento, templates, comunicação HTTP e interceptadores.
 
 Para aprofundamento teórico sobre os conceitos utilizados, consulte o [Texto de Referência da Disciplina](./README.md).
 
@@ -50,11 +50,22 @@ O arquivo `app.html` receberá a estrutura base de layout (header, nav, main e f
 </header>
 <nav>
   <ul>
-    <li><a routerLink="/agenda-list">Agenda</a></li>
-    <li><a routerLink="/atendimento">Atendimento</a></li>
-    <li><a routerLink="/paciente-list">Pacientes</a></li>
-    <li><a routerLink="/profissional-list">Profissionais</a></li>
-    <li><a routerLink="/convenio-list">Convênios</a></li>
+    <li><a href="agenda.html">Agenda</a></li>
+    <li><a href="atendimento.html">Atendimento</a></li>
+    <li><a href="pacientes.html">Pacientes</a></li>
+    <li><a href="profissionais.html">Profissionais</a></li>
+    <li><a href="convenios.html">Convênios</a></li>
+    <li id="dropdown">
+      <a href="javascript:void(0)">
+        Configurações
+        <span>&#9660;</span>
+      </a>
+      <div id="dropdown_menu">
+        <a href="unidades.html">Unidades</a>
+        <a href="especialidades.html">Especialidades</a>
+        <a href="usuarios.html">Usuários</a>
+      </div>
+    </li>
   </ul>
 </nav>
 <main>
@@ -136,9 +147,9 @@ O flag `--inline-style` evita a criação de um arquivo CSS separado, definindo 
 
 Cada comando cria uma pasta com o nome do componente contendo:
 
-- `*.ts` — classe TypeScript do componente
-- `*.html` — template HTML
-- `*.spec.ts` — arquivo de testes
+- `*.ts`: classe TypeScript do componente
+- `*.html`: template HTML
+- `*.spec.ts`: arquivo de testes
 
 ### Copiar os templates HTML
 
@@ -146,7 +157,6 @@ Copiar o conteúdo HTML inicial para os templates de cada componente:
 
 - `<table>` da listagem de agendamentos → `agenda-list.html`
 - `<form>` do formulário de agendamento → `agenda-form.html`
-- `<table>` da listagem de atendimentos → `atendimento-list.html`
 
 ## 4. Roteamento
 
@@ -176,7 +186,29 @@ A rota `**` captura qualquer caminho não mapeado e redireciona para a raiz da a
 
 O elemento `<router-outlet>` no template do `App` (já adicionado na etapa anterior) define onde o Angular injeta o componente correspondente à rota ativa.
 
-Os links de navegação no `<nav>` já utilizam a diretiva `routerLink` em vez do atributo `href`, garantindo navegação sem recarregar a página.
+Os links de navegação no `<nav>` devem utilizar a diretiva `routerLink` em vez do atributo `href`. Atualizar os links de Agenda e Atendimento conforme exemplo abaixo:
+
+```html
+<!-- De: -->
+<li><a href="agenda.html">Agenda</a></li>
+<li><a href="atendimento.html">Atendimento</a></li>
+
+<!-- Para: -->
+<li><a routerLink="/agenda">Agenda</a></li>
+<li><a routerLink="/atendimento">Atendimento</a></li>
+```
+
+Importar `RouterLink` no componente `App`:
+
+```typescript
+import { RouterLink, RouterOutlet } from '@angular/router';
+
+@Component({
+  // ...
+  imports: [RouterLink, RouterOutlet],
+  // ...
+})
+```
 
 > [!TIP]
 > Para verificar: ao clicar nos links do menu, a URL deve mudar e o componente correspondente deve aparecer no `<main>`, sem recarregar a página inteira.
@@ -207,21 +239,100 @@ Outros modelos necessários (criados em suas respectivas pastas):
 
 ```typescript
 // paginas/convenio/convenio.ts
-export type Convenio = { id: number; nome: string; ativo: boolean; }
+export type Convenio = {
+  id: number;
+  nome: string;
+  ativo: boolean;
+}
 
 // paginas/paciente/paciente.ts
-export type Paciente = { id: number; nome: string; }
+export type Paciente = {
+  id: number;
+  nome: string;
+}
 
 // paginas/profissional/profissional.ts
 import { Unidade } from '../unidade/unidade';
-export type Profissional = { id: number; nome: string; unidade: Unidade; }
+export type Profissional = {
+  id: number;
+  nome: string;
+  unidade: Unidade;
+}
 
 // paginas/unidade/unidade.ts
-export type Unidade = { id: number; nome: string; }
+export type Unidade = {
+  id: number;
+  nome: string;
+}
 ```
 
 > [!TIP]
 > Note que `convenio` é declarado como `Convenio | null`. Isso reflete a regra de negócio onde um atendimento pode não ter convênio associado. O TypeScript força o tratamento explícito desse caso em todo o código.
+
+### Estruturar as classes dos componentes
+
+Agora que os tipos estão definidos, editar as classes TypeScript para adicionar as propriedades e métodos que serão utilizados nos templates. A implementação completa será feita na Seção 9.
+
+**src/app/paginas/atendimento/agenda-list/agenda-list.ts:**
+
+```typescript
+import { Component, OnInit, signal } from '@angular/core';
+import { Atendimento } from '../atendimento';
+
+@Component({
+  selector: 'app-agenda-list',
+  templateUrl: './agenda-list.html',
+  styles: []
+})
+export class AgendaList implements OnInit {
+  registros = signal<Atendimento[]>([]);
+
+  ngOnInit(): void {
+  }
+
+  atualizarStatus(id: number): void {
+  }
+
+  remover(id: number): void {
+  }
+}
+```
+
+**src/app/paginas/atendimento/agenda-form/agenda-form.ts:**
+
+```typescript
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { Atendimento } from '../atendimento';
+import { Convenio } from '../../convenio/convenio';
+import { Paciente } from '../../paciente/paciente';
+import { Profissional } from '../../profissional/profissional';
+
+@Component({
+  selector: 'app-agenda-form',
+  imports: [FormsModule],
+  templateUrl: './agenda-form.html',
+  styles: []
+})
+export class AgendaForm implements OnInit {
+  private rota = inject(ActivatedRoute);
+
+  registro = signal<Atendimento>({} as Atendimento);
+  convenios = signal<Convenio[]>([]);
+  pacientes = signal<Paciente[]>([]);
+  profissionais = signal<Profissional[]>([]);
+
+  ngOnInit(): void {
+  }
+
+  salvar(): void {
+  }
+}
+```
+
+> [!NOTE]
+> As classes possuem os stubs necessários para que o template não gere erros de tipo. A lógica completa será implementada na **Seção 9** quando os serviços forem integrados.
 
 ## 6. Templates e Diretivas
 
@@ -370,66 +481,10 @@ O template do formulário usa `[(ngModel)]` (two-way binding) para vincular os c
 
 Pontos importantes:
 
-- `#form="ngForm"` — cria uma variável de template vinculada ao objeto `NgForm`, que expõe o estado do formulário.
-- `[disabled]="form.invalid"` — desabilita o botão "Salvar" enquanto houver campos inválidos.
-- `[compareWith]="compareById"` — necessário nos selects com `ngModel` quando o valor é um objeto. O Angular precisa de uma função comparadora para identificar qual `<option>` corresponde ao valor atual do modelo, comparando por ID.
-- `[ngValue]="item"` — no lugar de `value`, usa-se `[ngValue]` para vincular um objeto inteiro como valor da opção (não apenas uma string).
-
-### Listagem de atendimento
-
-**atendimento-list.html:**
-
-```html
-<app-barra-comandos
-  (eventoBusca)="consultar($event)"></app-barra-comandos>
-<table>
-  <thead>
-    <tr>
-      <th>Data</th>
-      <th>Hora</th>
-      <th>Paciente</th>
-      <th>Profissional</th>
-      <th>Unidade</th>
-      <th>Convênio</th>
-      <th>Atendimento</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (item of registros(); track item) {
-      <tr>
-        <td class="fit">{{ item.data | date: 'dd/MM/yyyy' }}</td>
-        <td class="fit">{{ item.hora | slice: 0 : 5 }}</td>
-        <td>{{ item.paciente.nome }}</td>
-        <td>{{ item.profissional.nome }}</td>
-        <td>{{ item.profissional.unidade.nome }}</td>
-        <td>{{ item.convenio ? item.convenio.nome : 'Sem convênio' }}</td>
-        <td>
-          <a (click)="atualizarStatus(item.id)"
-            class="botao iniciar"
-            [ngClass]="{ inativo: item.status == 'ATENDIMENTO' }">Iniciar</a>
-          <a (click)="atualizarStatus(item.id)"
-            class="botao finalizar excluir"
-            [ngClass]="{ inativo: item.status == 'CHEGADA' }">Finalizar</a>
-        </td>
-      </tr>
-    }
-  </tbody>
-  <tfoot>
-    <tr>
-      <td colspan="7">
-        @if (registros().length > 0) {
-          <span>Total de registros: {{ registros().length }}</span>
-        } @else {
-          <span>Nenhum registro encontrado</span>
-        }
-      </td>
-    </tr>
-  </tfoot>
-</table>
-```
-
-> [!NOTE]
-> A tela de atendimento exibe apenas registros com status `CHEGADA` ou `ATENDIMENTO`, filtrados pela data de hoje. Os botões "Iniciar" e "Finalizar" avançam o status no fluxo de atendimento.
+- `#form="ngForm"`: cria uma variável de template vinculada ao objeto `NgForm`, que expõe o estado do formulário.
+- `[disabled]="form.invalid"`: desabilita o botão "Salvar" enquanto houver campos inválidos.
+- `[compareWith]="compareById"`: necessário nos selects com `ngModel` quando o valor é um objeto. O Angular precisa de uma função comparadora para identificar qual `<option>` corresponde ao valor atual do modelo, comparando por ID.
+- `[ngValue]="item"`: no lugar de `value`, usa-se `[ngValue]` para vincular um objeto inteiro como valor da opção (não apenas uma string).
 
 ## 7. Componente Compartilhado: BarraComandos
 
@@ -488,13 +543,54 @@ export class BarraComandos {
 }
 ```
 
-- `output<string>()` — declara um evento de saída que o componente pai pode escutar.
-- `input<string>()` — declara uma propriedade de entrada que o componente pai pode definir.
+- `output<string>()`: declara um evento de saída que o componente pai pode escutar.
+- `input<string>()`: declara uma propriedade de entrada que o componente pai pode definir.
 - A busca só é acionada quando o usuário digita ao menos 3 caracteres, ou quando limpa o campo completamente (`length == 0`), evitando buscas a cada tecla pressionada.
 
-### Ocultar o botão "Adicionar" na tela de atendimento
+### Integrar BarraComandos nos componentes de listagem
 
-A tela de atendimento não precisa do botão "Adicionar". Para ocultá-lo sem criar um CSS global, usa-se `::ng-deep` no arquivo CSS do componente `AtendimentoList`:
+Adicionar o componente `BarraComandos` nos templates de `agenda-list.html` e `atendimento-list.html`:
+
+**src/app/paginas/atendimento/agenda-list/agenda-list.html:**
+
+```html
+<app-barra-comandos 
+  [linkForm]="'/agenda-form'" 
+  (eventoBusca)="consultar($event)">
+</app-barra-comandos>
+
+<table>
+  <!-- conteúdo da tabela -->
+</table>
+```
+
+**src/app/paginas/atendimento/atendimento-list/atendimento-list.html:**
+
+```html
+<app-barra-comandos 
+  [linkForm]="'/atendimento-form'" 
+  (eventoBusca)="consultar($event)">
+</app-barra-comandos>
+
+<table>
+  <!-- conteúdo da tabela -->
+</table>
+```
+
+E importar o componente em ambas as classes:
+
+```typescript
+import { BarraComandos } from '../../../compartilhado/componentes/barra-comandos/barra-comandos';
+
+@Component({
+  selector: 'app-agenda-list',  // ou 'app-atendimento-list'
+  imports: [BarraComandos],  // adicionar aqui
+  templateUrl: './agenda-list.html',  // ou './atendimento-list.html'
+  styles: []
+})
+```
+
+Para ocultar o botão "Adicionar" apenas na tela de atendimento, adicionar no CSS do componente `AtendimentoList`:
 
 **atendimento-list.css:**
 
@@ -503,7 +599,7 @@ A tela de atendimento não precisa do botão "Adicionar". Para ocultá-lo sem cr
 ```
 
 > [!NOTE]
-> `::ng-deep` perfura o encapsulamento de estilos do Angular, permitindo que o estilo do componente pai afete elementos dentro de componentes filhos. Embora marcado como obsoleto em versões mais recentes do Angular, ainda é amplamente utilizado para casos como este.
+> `::ng-deep` permite que o CSS do componente pai afete elementos dentro de componentes filhos, contornando o encapsulamento de estilos do Angular. Embora marcado como obsoleto em versões mais recentes do Angular, ainda é amplamente utilizado para casos como este.
 
 ## 8. Camada de Serviço (HTTP)
 
@@ -572,10 +668,9 @@ import { environment } from '../../../environments/environment';
 })
 export class AtendimentoApi {
   private http = inject(HttpClient);
+  private apiUrl = `${environment.API_URL}/atendimento`;
 
-  apiUrl = `${environment.API_URL}/atendimento`;
-
-  consultar(termoBusca?: string, status?: string[], dataInicio?: string, dataFim?: string): Observable<Atendimento[]> {
+  consultar(termoBusca?: string, status?: string[]): Observable<Atendimento[]> {
     let url = `${this.apiUrl}/consultar`;
     let parametros = new HttpParams();
 
@@ -584,12 +679,6 @@ export class AtendimentoApi {
     }
     if (status) {
       parametros = parametros.set('status', status.join(','));
-    }
-    if (dataInicio) {
-      parametros = parametros.set('dataInicio', dataInicio);
-    }
-    if (dataFim) {
-      parametros = parametros.set('dataFim', dataFim);
     }
 
     return this.http.get<Atendimento[]>(url, { params: parametros });
@@ -601,13 +690,14 @@ export class AtendimentoApi {
   }
 
   salvar(objeto: Atendimento): Observable<number | void> {
+    let url = `${this.apiUrl}`;
     if (objeto.id) {
-      let url = `${this.apiUrl}/atualizar`;
+      url += '/atualizar';
       return this.http.put<void>(url, objeto);
+    } else {
+      url += '/inserir';
+      return this.http.post<number>(url, objeto);
     }
-
-    let url = `${this.apiUrl}/inserir`;
-    return this.http.post<number>(url, objeto);
   }
 
   cancelar(id: number): Observable<void> {
@@ -624,7 +714,7 @@ export class AtendimentoApi {
 
 ### Criar os serviços auxiliares
 
-Criar serviços para convênio, paciente e profissional, seguindo o mesmo padrão:
+Criar serviços para convênio, paciente e profissional:
 
 ```bash
 ng generate service paginas/convenio/convenio-api
@@ -632,13 +722,11 @@ ng generate service paginas/paciente/paciente-api
 ng generate service paginas/profissional/profissional-api
 ```
 
-Exemplo de implementação para o serviço de convênio:
-
 **src/app/paginas/convenio/convenio-api.ts:**
 
 ```typescript
-import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Convenio } from './convenio';
@@ -646,14 +734,53 @@ import { Convenio } from './convenio';
 @Injectable({ providedIn: 'root' })
 export class ConvenioApi {
   private http = inject(HttpClient);
-  apiUrl = `${environment.API_URL}/convenio`;
+  private apiUrl = `${environment.API_URL}/convenio`;
 
   consultar(): Observable<Convenio[]> {
-    return this.http.get<Convenio[]>(`${this.apiUrl}/consultar`);
+    let url = `${this.apiUrl}/consultar`;
+    return this.http.get<Convenio[]>(url);
   }
+}
+```
 
-  consultarAtivos(): Observable<Convenio[]> {
-    return this.http.get<Convenio[]>(`${this.apiUrl}/consultar?ativo=true`);
+**src/app/paginas/paciente/paciente-api.ts:**
+
+```typescript
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { Paciente } from './paciente';
+
+@Injectable({ providedIn: 'root' })
+export class PacienteApi {
+  private http = inject(HttpClient);
+  private apiUrl = `${environment.API_URL}/paciente`;
+
+  consultar(): Observable<Paciente[]> {
+    let url = `${this.apiUrl}/consultar`;
+    return this.http.get<Paciente[]>(url);
+  }
+}
+```
+
+**src/app/paginas/profissional/profissional-api.ts:**
+
+```typescript
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { Profissional } from './profissional';
+
+@Injectable({ providedIn: 'root' })
+export class ProfissionalApi {
+  private http = inject(HttpClient);
+  private apiUrl = `${environment.API_URL}/profissional`;
+
+  consultar(): Observable<Profissional[]> {
+    let url = `${this.apiUrl}/consultar`;
+    return this.http.get<Profissional[]>(url);
   }
 }
 ```
@@ -700,8 +827,7 @@ export class AgendaList implements OnInit {
         complete: () => {
           alert('Agendamento cancelado com sucesso!');
           this.consultar();
-        },
-        error: () => alert('Erro ao cancelar o agendamento')
+        }
       });
     }
   }
@@ -710,8 +836,7 @@ export class AgendaList implements OnInit {
     if (confirm('Confirma alteração no status do agendamento?')) {
       this.servico.atualizarStatus(id).subscribe({
         next: status => alert(`Novo status: ${status}`),
-        complete: () => this.consultar(),
-        error: () => alert('Erro ao atualizar o status')
+        complete: () => this.consultar()
       });
     }
   }
@@ -720,11 +845,11 @@ export class AgendaList implements OnInit {
 
 Pontos importantes:
 
-- `signal<Atendimento[]>([])` — cria um Signal reativo iniciado com uma lista vazia. O Signal notifica o Angular para re-renderizar o template quando o valor muda.
-- `registros.set(resposta)` — atualiza o Signal com os dados recebidos da API.
+- `signal<Atendimento[]>([])`: cria um Signal reativo iniciado com uma lista vazia. O Signal notifica o Angular para re-renderizar o template quando o valor muda.
+- `registros.set(resposta)`: atualiza o Signal com os dados recebidos da API.
 - `consultar()` filtra por status `['AGENDADO', 'CONFIRMADO']`, exibindo apenas agendamentos pendentes.
 - O método `remover()` cancela o agendamento (exclusão lógica via `DELETE`) e recarrega a lista.
-- `implements OnInit` — interface que obriga a implementação do método `ngOnInit()`, chamado pelo Angular logo após a inicialização do componente.
+- `implements OnInit`: interface que obriga a implementação do método `ngOnInit()`, chamado pelo Angular logo após a inicialização do componente.
 
 ### AgendaForm
 
@@ -795,8 +920,7 @@ export class AgendaForm implements OnInit {
       complete: () => {
         alert('Agendamento salvo com sucesso!');
         this.roteador.navigate(['/agenda-list']);
-      },
-      error: () => alert('Erro ao salvar o agendamento')
+      }
     });
   }
 }
@@ -804,63 +928,11 @@ export class AgendaForm implements OnInit {
 
 Pontos importantes:
 
-- `ActivatedRoute` — permite ler parâmetros da URL atual. `queryParamMap.get('id')` recupera o parâmetro `id` da query string (ex: `/agenda-form?id=5`).
+- `ActivatedRoute`: permite ler parâmetros da URL atual. `queryParamMap.get('id')` recupera o parâmetro `id` da query string (ex: `/agenda-form?id=5`).
 - O operador `+id` converte a string `'5'` para o número `5`.
-- `compareById` — função comparadora necessária para que o Angular identifique qual opção de um `<select>` corresponde ao objeto atual no modelo, comparando pelo campo `id`.
+- `compareById`: função comparadora necessária para que o Angular identifique qual opção de um `<select>` corresponde ao objeto atual no modelo, comparando pelo campo `id`.
 - Quando existe um `id` na URL, o formulário carrega os dados do registro para edição. Caso contrário, opera em modo de criação.
 - `Router` permite navegar programaticamente. Após salvar, o usuário é redirecionado para a lista.
-
-### AtendimentoList
-
-**src/app/paginas/atendimento/atendimento-list/atendimento-list.ts:**
-
-```typescript
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { NgClass, DatePipe, SlicePipe } from '@angular/common';
-import { Atendimento } from '../atendimento';
-import { AtendimentoApi } from '../atendimento-api';
-import { BarraComandos } from '../../../compartilhado/componentes/barra-comandos/barra-comandos';
-
-@Component({
-  selector: 'app-atendimento-list',
-  imports: [NgClass, DatePipe, SlicePipe, BarraComandos],
-  templateUrl: './atendimento-list.html',
-  styleUrl: './atendimento-list.css',
-})
-export class AtendimentoList implements OnInit {
-  private servico = inject(AtendimentoApi);
-
-  registros = signal<Atendimento[]>([]);
-
-  ngOnInit(): void {
-    this.consultar();
-  }
-
-  consultar(termoBusca?: string): void {
-    const status = ['CHEGADA', 'ATENDIMENTO'];
-    const hoje = new Date().toISOString().split('T')[0];
-    this.servico.consultar(termoBusca, status, hoje, hoje).subscribe({
-      next: (resposta) => this.registros.set(resposta),
-    });
-  }
-
-  atualizarStatus(id: number): void {
-    if (confirm('Confirma alteração no status do atendimento?')) {
-      this.servico.atualizarStatus(id).subscribe({
-        next: status => alert(`Novo status: ${status}`),
-        complete: () => this.consultar(),
-        error: () => alert('Erro ao atualizar o status')
-      });
-    }
-  }
-}
-```
-
-Diferenças em relação ao `AgendaList`:
-
-- Filtra por status `['CHEGADA', 'ATENDIMENTO']` — pacientes que já chegaram ou estão em atendimento.
-- Filtra pela data de hoje (`hoje, hoje`) — exibe apenas os atendimentos do dia corrente.
-- Não possui `remover()` — não é possível cancelar atendimentos em andamento por esta tela.
 
 ### Testar a comunicação com o back-end
 
@@ -889,17 +961,10 @@ ng generate interceptor compartilhado/interceptor/erro
 import { HttpInterceptorFn } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 
-const ERRO_HTTP: Record<number, string> = {
-  401: 'Acesso não autorizado: falha na autenticação.',
-  403: 'Suas credenciais não permitem acesso a este recurso.',
-  404: 'Recurso não encontrado.',
-  500: 'Erro interno do servidor.'
-}
-
 export const erroInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((erro) => {
-      let mensagemErro = ERRO_HTTP[erro.status] || erro.error?.message || 'Falha na requisição.';
+      let mensagemErro = 'Falha na requisição.';
       alert(mensagemErro);
       return throwError(() => erro);
     })
@@ -907,8 +972,7 @@ export const erroInterceptor: HttpInterceptorFn = (req, next) => {
 };
 ```
 
-- `ERRO_HTTP` é um objeto que mapeia códigos de status HTTP para mensagens amigáveis.
-- `catchError` intercepta qualquer erro na resposta HTTP, extrai a mensagem adequada e a exibe via `alert()`.
+- `catchError` intercepta qualquer erro na resposta HTTP e exibe uma mensagem de alerta via `alert()`.
 - `throwError(() => erro)` repassa o erro para que os componentes também possam tratá-lo se necessário.
 
 ### Registrar o interceptador

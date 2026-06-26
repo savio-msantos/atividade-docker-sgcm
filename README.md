@@ -54,7 +54,7 @@ A demonstração de uso das ferramentas e tecnologias abordadas na capacitação
 ### Conteúdo da Disciplina
 
 - [Texto de Referência](./docs) — Fundamentos teóricos: Frameworks JavaScript, TypeScript, Angular, componentes, roteamento, templates e comunicação com APIs REST.
-- [Tutorial](./docs/TUTORIAL.md) — Construção do front-end para funcionalidade de atendimento do SGCM.
+- [Tutorial](./docs/TUTORIAL.md) — Construção do front-end para funcionalidade de agendamento do SGCM.
 
 ## Atividades práticas
 
