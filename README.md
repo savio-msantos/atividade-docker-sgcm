@@ -56,5 +56,28 @@ A demonstração de uso das ferramentas e tecnologias abordadas na capacitação
 - [Texto de Referência](./docs) — Fundamentos teóricos: Frameworks JavaScript, TypeScript, Angular, componentes, roteamento, templates e comunicação com APIs REST.
 - [Tutorial](./docs/TUTORIAL.md) — Construção do front-end para funcionalidade de atendimento do SGCM.
 
+## Atividades práticas
+
 > [!NOTE]
-> Encontrou algum erro ou tem uma sugestão de melhoria no texto de referência ou no tutorial? Abra uma [issue](../../issues) ou envie um [pull request](../../pulls).
+>
+> - As atividades serão realizadas com o GitHub Classroom e podem ser acessadas pelos links nas descrições das atividades.
+> - No primeiro acesso, _**cada aluno deverá selecionar seu nome na lista para vincular sua conta no GitHub**_ e aceitar o convite para a atividade prática.
+> - O repositório da atividade prática será criado automaticamente para cada aluno ou grupo (compartilhado entre os membros).
+> - O aluno deverá clonar o repositório para seu computador, fazer as modificações necessárias e subir o repositório para o GitHub (`git push`).
+> - Não é necessário nenhuma outra ação para submeter a atividade.
+> - Nas atividades em grupo, ao acessar o link da atividade, o aluno deverá criar seu grupo ou ingressar no seu respectivo grupo se existir.
+
+> [!IMPORTANT]
+> _**Todos os membros dos grupos devem participar das atividades**_, registrando esta participação por meio da identificação dos commits com seus respectivos usuários no GitHub.
+
+> [!CAUTION]
+> Para atividades avaliadas automaticamente, **não modifique ou exclua** os arquivos responsáveis pela avaliação. Dependendo do escopo da atividade, isso pode incluir arquivos localizados nos diretórios `src/test/java` e `.github/workflows`, bem como arquivos com extensão `*.spec.ts`, ou quaisquer outros destinados exclusivamente à automação da avaliação.
+
+1. [INDIVIDUAL] Revisar conceitos básicos de JavaScript e TypeScript através de exercícios práticos.
+
+    - Implementar funções de manipulação de arrays em JavaScript.
+    - Criar classes com herança em TypeScript.
+    - Trabalhar com objetos e funções de alta ordem em JavaScript.
+    - Definir tipos personalizados e union types em TypeScript.
+    - Link da atividade: <https://classroom.github.com/a/JmonjTY4>
+    - Entrega: 26/06/2026 - 18:00h
