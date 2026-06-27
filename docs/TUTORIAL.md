@@ -31,9 +31,6 @@ A aplicação estará disponível em `http://localhost:4200/`. O mecanismo de *l
 
 O arquivo `app.html` receberá a estrutura base de layout (header, nav, main e footer) proveniente do HTML estático da aplicação. Copiar os elementos `<header>`, `<nav>`, `<main>` e `<footer>` para `src/app/app.html`.
 
-> [!IMPORTANT]
-> No Angular, o caractere `@` tem significado especial nos templates (sintaxe de bloco). Para exibir o símbolo literal de arroba em um template, use a entidade HTML `&#64;` no lugar de `@`. Por exemplo, `@ufac.br` deve ser escrito como `&#64;ufac.br`.
-
 **src/app/app.html** (estrutura inicial):
 
 ```html
@@ -119,17 +116,16 @@ O componente `App` precisa importar `RouterOutlet` e `RouterLink` para habilitar
 **src/app/app.ts:**
 
 ```typescript
-import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink],
+  imports: [],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  title = 'SGCM';
+  protected readonly title = signal('SGCM');
 }
 ```
 
@@ -215,9 +211,9 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 ## 5. Criação dos Modelos (Types)
 
-Os modelos TypeScript representam as entidades da aplicação e garantem tipagem estática em todo o código front-end. Criar os arquivos de modelo dentro de cada pasta de página:
+Os modelos TypeScript representam as entidades da aplicação e garantem tipagem estática em todo o código front-end. No projeto-exemplo, cada entidade fica em sua própria pasta dentro de `src/app/paginas/`:
 
-**src/app/paginas/atendimento/atendimento.ts:**
+### src/app/paginas/atendimento/atendimento.ts
 
 ```typescript
 import { Convenio } from '../convenio/convenio';
@@ -235,34 +231,72 @@ export type Atendimento = {
 }
 ```
 
-Outros modelos necessários (criados em suas respectivas pastas):
+### src/app/paginas/convenio/convenio.ts
 
 ```typescript
-// paginas/convenio/convenio.ts
 export type Convenio = {
   id: number;
-  nome: string;
   ativo: boolean;
+  nome: string;
+  cnpj: string;
+  email: string;
+  razaoSocial: string;
+  telefone: string;
+  representante: string;
 }
+```
 
-// paginas/paciente/paciente.ts
+### src/app/paginas/paciente/paciente.ts
+
+```typescript
 export type Paciente = {
   id: number;
   nome: string;
+  email: string;
+  telefone: string;
+  dataNascimento: string;
+  grupoSanguineo: string;
+  sexo: string;
+  cep: string;
+  cidade: string;
+  estado: string;
+  endereco: string;
 }
+```
 
-// paginas/profissional/profissional.ts
+### src/app/paginas/profissional/profissional.ts
+
+```typescript
+import { Especialidade } from '../especialidade/especialidade';
 import { Unidade } from '../unidade/unidade';
+
 export type Profissional = {
   id: number;
   nome: string;
+  registroConselho: string;
+  telefone: string;
+  email: string;
+  especialidade: Especialidade;
   unidade: Unidade;
 }
+```
 
-// paginas/unidade/unidade.ts
+### src/app/paginas/especialidade/especialidade.ts
+
+```typescript
+export type Especialidade = {
+  id: number;
+  nome: string;
+}
+```
+
+### src/app/paginas/unidade/unidade.ts
+
+```typescript
 export type Unidade = {
   id: number;
   nome: string;
+  endereco: string;
 }
 ```
 

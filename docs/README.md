@@ -277,7 +277,7 @@ bootstrapApplication(App, appConfig)
 Estrutura de um componente:
 
 ```typescript
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -287,7 +287,7 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  title = 'SGCM';
+  protected readonly title = signal('sgcmapp');
 }
 ```
 
@@ -308,7 +308,7 @@ No entanto, o Angular também suporta a definição de templates e estilos inlin
   `]
 })
 export class App {
-  title = 'SGCM';
+  protected readonly title = signal('sgcmapp');
 }
 ```
 
@@ -379,7 +379,7 @@ O componente `RouterLink` precisa ser importado na classe do componente que usa 
 
 ```typescript
 @Component({
-  imports: [RouterLink],
+  imports: [RouterOutlet, RouterLink],
   ...
 })
 ```
@@ -474,12 +474,12 @@ Fornece uma série de recursos:
 A interpolação permite exibir dados dinâmicos no template HTML, sendo utilizada principalmente para mostrar ***strings* geradas dinamicamente**. Tudo entre `{{ }}` é avaliado pelo Angular como uma expressão (como variáveis ou métodos da classe do componente) e exibido como texto no HTML:
 
 ```typescript
-// app.component.ts
-title = 'SGCM';
+// app.ts
+protected readonly title = signal('SGCM');
 ```
 
 ```html
-<!-- app.component.html -->
+<!-- app.html -->
 <span>{{ title }}</span>
 ```
 
