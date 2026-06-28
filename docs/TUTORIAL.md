@@ -29,7 +29,7 @@ A aplicação estará disponível em `http://localhost:4200/`. O mecanismo de *l
 
 ### Copiar os arquivos HTML e CSS
 
-O arquivo `app.html` receberá a estrutura base de layout (header, nav, main e footer) proveniente do HTML estático da aplicação. Copiar os elementos `<header>`, `<nav>`, `<main>` e `<footer>` para `src/app/app.html`.
+O arquivo `app.html` receberá a estrutura base de layout (header, nav, main e footer) proveniente do HTML estático da aplicação. Copiar os elementos `<header>`, `<nav>`, `<main>` e `<footer>` para `src/app/app.html`. No entanto, devido à renderização dinâmica do Angular, o conteúdo do `<main>` será substituído pelo `<router-outlet>`. Posteriormente, o conteúdo do `<main>` será preenchido pelos componentes correspondentes às rotas.
 
 **src/app/app.html** (estrutura inicial):
 
@@ -37,7 +37,7 @@ O arquivo `app.html` receberá a estrutura base de layout (header, nav, main e f
 <header>
   <div id="logo">
     <img src="imagens/logo_branco.png" alt="Logo SGCM">
-    <span id="titulo">{{ title }}</span>
+    <span id="titulo">{{ title() }}</span>
   </div>
   <div id="usuarioInfo">
     <span>Usuário: Administrador (admin)</span>
@@ -86,46 +86,19 @@ Copiar os arquivos CSS do projeto estático para `src/assets/css/` e importá-lo
 
 ### Ajuste do layout com CSS
 
-O layout original aplica `display: flex` e `flex-direction: column` ao elemento `body`. Como no Angular o conteúdo é renderizado dentro do elemento `<app-root>`, é necessário mover essas declarações para ele. No `estilo.css`, agrupar o seletor `body` com `app-root` e mover as propriedades de layout para o `app-root` de forma independente:
+No Angular, o conteúdo é renderizado dentro do elemento `<app-root>`. Por isso, o `body` e o `app-root` devem compartilhar as regras base de altura, margem e tipografia, enquanto o `app-root` recebe o layout em coluna:
 
 ```css
-/* Antes */
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  /* outras propriedades que ficam no body */
-}
-
-/* Depois */
 body, app-root {
-  /* propriedades que se aplicam a ambos */
+  height: 100vh;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
 }
 
 app-root {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-}
-```
-
-### Atualizar o componente App
-
-O componente `App` precisa importar `RouterOutlet` e `RouterLink` para habilitar o roteamento e os links de navegação:
-
-**src/app/app.ts:**
-
-```typescript
-import { Component, signal } from '@angular/core';
-
-@Component({
-  selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.css',
-})
-export class App {
-  protected readonly title = signal('SGCM');
 }
 ```
 
@@ -192,18 +165,6 @@ Os links de navegação no `<nav>` devem utilizar a diretiva `routerLink` em vez
 <!-- Para: -->
 <li><a routerLink="/agenda">Agenda</a></li>
 <li><a routerLink="/atendimento">Atendimento</a></li>
-```
-
-Importar `RouterLink` no componente `App`:
-
-```typescript
-import { RouterLink, RouterOutlet } from '@angular/router';
-
-@Component({
-  // ...
-  imports: [RouterLink, RouterOutlet],
-  // ...
-})
 ```
 
 > [!TIP]
@@ -372,14 +333,25 @@ export class AgendaForm implements OnInit {
 
 ### Interpolação de texto e pipes
 
-Os templates utilizam interpolação (`{{ }}`) para exibir dados dinâmicos. O pipe `date` formata datas e o pipe `slice` extrai uma parte de uma string:
+Os templates utilizam interpolação (`{{ }}`) para exibir dados dinâmicos. No `App`, o título é definido em uma variável reativa (`title = signal('SGCM')`), então qualquer mudança nesse valor aparece automaticamente no `header` via `{{ title() }}`.
 
-```html
-<td>{{ item.data | date: 'dd/MM/yyyy' }}</td>
-<td>{{ item.hora | slice: 0 : 5 }}</td>
+Trecho parcial de `src/app/app.ts`:
+
+```typescript
+export class App {
+  protected readonly title = signal('SGCM');
+}
 ```
 
-O pipe `slice: 0 : 5` exibe apenas os primeiros 5 caracteres do horário (`HH:mm`), ignorando os segundos (`HH:mm:ss`).
+O pipe `date` formata datas e o pipe `slice` extrai uma parte de uma string:
+
+```html
+<span id="titulo">{{ title() }}</span>
+<td>{{ item.data | date: 'dd/MM/yyyy' }}</td>
+<td>{{ item.hora | slice: 0:5 }}</td>
+```
+
+O pipe `slice: 0:5` exibe apenas os primeiros 5 caracteres do horário (`HH:mm`), ignorando os segundos (`HH:mm:ss`).
 
 ### Fluxo de controle: @for e @if
 
@@ -404,7 +376,7 @@ Para renderizar a lista de registros, usa-se `@for`. O bloco `@if/@else` exibe o
     @for (item of registros(); track item) {
       <tr>
         <td class="fit">{{ item.data | date: 'dd/MM/yyyy' }}</td>
-        <td class="fit">{{ item.hora | slice: 0 : 5 }}</td>
+        <td class="fit">{{ item.hora | slice: 0:5 }}</td>
         <td>{{ item.paciente.nome }}</td>
         <td>{{ item.profissional.nome }}</td>
         <td>{{ item.profissional.unidade.nome }}</td>
