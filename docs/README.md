@@ -300,7 +300,7 @@ No entanto, o Angular também suporta a definição de templates e estilos inlin
 ```typescript
 @Component({
   selector: 'app-root',
-  template: `<h1>{{ title }}</h1>`,
+  template: `<h1>{{ title() }}</h1>`,
   styles: [`
     h1 {
       color: blue;
@@ -480,7 +480,7 @@ protected readonly title = signal('SGCM');
 
 ```html
 <!-- app.html -->
-<span>{{ title }}</span>
+<span>{{ title() }}</span>
 ```
 
 ### Pipes
@@ -648,6 +648,14 @@ flowchart LR
 
 > [!TIP]
 > Referência: <https://v21.angular.dev/guide/components/inputs> | <https://v21.angular.dev/guide/components/outputs>
+
+### Signals
+
+Signals são um recurso reativo do Angular para representar estado da aplicação. Um signal encapsula um valor e informa automaticamente seus consumidores quando esse valor muda. Quando o valor é lido com a sintaxe de *getter* (`nome()`), o Angular registra essa dependência e sabe exatamente quais partes precisam ser reavaliadas.
+
+Este recurso trouxe uma mudança significativa na forma como o Angular lida com estado de componentes, permitindo uma abordagem mais declarativa e eficiente para a atualização da interface do usuário. Anteriormente, o Angular dependia de *change detection* baseado em *zone.js*, que verificava todas as propriedades do componente para detectar mudanças. Com signals, o framework agora pode rastrear dependências de forma mais granular, recalculando apenas os consumidores afetados por uma mudança específica, resultando em melhor desempenho e menor complexidade.
+
+A atualização de um signal, que provoca a atualização automática de todos que dependem dele, pode ser feita por meio do método `set()`.
 
 ## Comunicação com o Back-end
 
