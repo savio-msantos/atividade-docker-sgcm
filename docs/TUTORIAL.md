@@ -535,7 +535,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-barra-comandos',
   imports: [RouterLink, FormsModule],
   templateUrl: './barra-comandos.html',
-  styleUrl: './barra-comandos.css',
+  styles: ``,
 })
 export class BarraComandos {
   eventoBusca = output<string>();
@@ -592,16 +592,24 @@ import { BarraComandos } from '../../../compartilhado/componentes/barra-comandos
   selector: 'app-agenda-list',  // ou 'app-atendimento-list'
   imports: [BarraComandos],  // adicionar aqui
   templateUrl: './agenda-list.html',  // ou './atendimento-list.html'
-  styles: []
+  styles: ``,
 })
 ```
 
 Para ocultar o botão "Adicionar" apenas na tela de atendimento, adicionar no CSS do componente `AtendimentoList`:
 
-**atendimento-list.css:**
+**atendimento-list.ts:**
 
-```css
-::ng-deep div#comandos a.botao { visibility: hidden; }
+```typescript
+@Component({
+  selector: 'app-atendimento-list',
+  imports: [BarraComandos],
+  templateUrl: './atendimento-list.html',
+  styles: `
+    ::ng-deep  div#comandos a.botao { visibility: hidden; }
+  `,
+})
+export class AtendimentoList {}
 ```
 
 > [!NOTE]
@@ -809,7 +817,7 @@ import { BarraComandos } from '../../../compartilhado/componentes/barra-comandos
   selector: 'app-agenda-list',
   imports: [NgClass, DatePipe, SlicePipe, RouterLink, BarraComandos],
   templateUrl: './agenda-list.html',
-  styleUrl: './agenda-list.css',
+  styles: ``,
 })
 export class AgendaList implements OnInit {
   private servico = inject(AtendimentoApi);
@@ -878,7 +886,7 @@ import { ProfissionalApi } from '../../profissional/profissional-api';
   selector: 'app-agenda-form',
   imports: [FormsModule, RouterLink],
   templateUrl: './agenda-form.html',
-  styleUrl: './agenda-form.css',
+  styles: ``,
 })
 export class AgendaForm implements OnInit {
   private servico = inject(AtendimentoApi);
@@ -1006,8 +1014,7 @@ src/app/
 │   ├── componentes/
 │   │   └── barra-comandos/
 │   │       ├── barra-comandos.ts
-│   │       ├── barra-comandos.html
-│   │       └── barra-comandos.css
+│   │       └── barra-comandos.html
 │   └── interceptor/
 │       └── erro-interceptor.ts
 ├── paginas/
@@ -1020,8 +1027,7 @@ src/app/
 │   │   │   └── agenda-list.html
 │   │   ├── atendimento-list/
 │   │   │   ├── atendimento-list.ts
-│   │   │   ├── atendimento-list.html
-│   │   │   └── atendimento-list.css
+│   │   │   └── atendimento-list.html
 │   │   ├── atendimento.ts
 │   │   └── atendimento-api.ts
 │   ├── convenio/
