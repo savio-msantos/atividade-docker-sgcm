@@ -2,6 +2,7 @@ package br.ufac.sgcmapi;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.boot.SpringApplication;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.ufac.sgcmapi.atendimento.Atendimento;
 import br.ufac.sgcmapi.atendimento.AtendimentoRepository;
+import br.ufac.sgcmapi.atendimento.EStatus;
 import br.ufac.sgcmapi.convenio.Convenio;
 import br.ufac.sgcmapi.paciente.Paciente;
 import br.ufac.sgcmapi.profissional.Profissional;
@@ -64,7 +66,9 @@ public class SgcmapiApplication {
 
 	@RequestMapping(value = "/consultar")
 	public String consultar() {
-		var atendimentos = repo.consultar("maria");
+		var status = new ArrayList<EStatus>();
+		status.add(EStatus.AGENDADO);
+		var atendimentos = repo.consultar("maria", status);
 		return formatarAtendimentos(atendimentos);
 	}
 

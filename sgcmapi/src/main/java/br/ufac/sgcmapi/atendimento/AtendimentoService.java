@@ -12,11 +12,11 @@ public class AtendimentoService {
         this.repo = atendimentoRepository;
     }
 
-    public List<Atendimento> consultar(String termoBusca) {
+    public List<Atendimento> consultar(String termoBusca, List<EStatus> status) {
         if (termoBusca != null) {
             termoBusca = termoBusca.trim();
         }
-        return repo.consultar(termoBusca);
+        return repo.consultar(termoBusca, status);
     }
 
     public Atendimento consultar(Long id) {

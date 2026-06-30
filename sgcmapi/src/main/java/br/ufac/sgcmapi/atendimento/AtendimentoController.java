@@ -24,8 +24,10 @@ public class AtendimentoController {
     }
 
     @GetMapping("/consultar")
-    public ResponseEntity<List<Atendimento>> consultar(@RequestParam(required = false) String termoBusca) {
-        var registros = servico.consultar(termoBusca);
+    public ResponseEntity<List<Atendimento>> consultar(
+            @RequestParam(required = false) String termoBusca,
+            @RequestParam(required = false) List<EStatus> status) {
+        var registros = servico.consultar(termoBusca, status);
         return ResponseEntity.status(HttpStatus.OK).body(registros);
     }
 

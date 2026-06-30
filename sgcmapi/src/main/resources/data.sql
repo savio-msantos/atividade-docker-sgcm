@@ -1,7 +1,7 @@
 SET SESSION FOREIGN_KEY_CHECKS=0;
 
 INSERT INTO `atendimento` (`id`, `data`, `hora`, `status`, `convenio_id`, `paciente_id`, `profissional_id`) VALUES
-    (1,'2026-07-01','14:00:00','AGENDADO',1,1,1),
+    (1,'2026-07-01','14:00:00','CHEGADA',1,1,1),
     (2,'2026-07-01','14:00:00','AGENDADO',1,2,3),
     (3,'2026-07-01','14:30:00','AGENDADO',2,3,4),
     (4,'2026-07-01','15:00:00','AGENDADO',3,4,1),
