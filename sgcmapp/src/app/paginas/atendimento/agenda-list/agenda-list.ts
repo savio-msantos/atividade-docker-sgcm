@@ -1,7 +1,8 @@
 import { DatePipe, SlicePipe, NgClass } from '@angular/common';
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Atendimento } from '../atendimento';
 import { BarraComandos } from '../../../compartilhado/componentes/barra-comandos/barra-comandos';
+import { AtendimentoApi } from '../atendimento-api';
 
 @Component({
   selector: 'app-agenda-list',
@@ -10,6 +11,8 @@ import { BarraComandos } from '../../../compartilhado/componentes/barra-comandos
   styles: ``,
 })
 export class AgendaList implements OnInit {
+  private servico = inject(AtendimentoApi);
+
   registros = signal<Atendimento[]>([]);
 
   ngOnInit(): void {
@@ -17,10 +20,9 @@ export class AgendaList implements OnInit {
   }
 
   consultar(termoBusca?: string): void {
-    console.log(termoBusca);
-    fetch('./json/agendamentos.json')
-      .then(resposta => resposta.json())
-      .then(dados => this.registros.set(dados));
+    this.servico.consultar(termoBusca).subscribe({
+      next: resposta => this.registros.set(resposta)
+    });
   }
   
   remover(id: number): void {

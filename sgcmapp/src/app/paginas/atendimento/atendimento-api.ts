@@ -1,0 +1,24 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../../environments/environment';
+import { Atendimento } from './atendimento';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AtendimentoApi {
+  private http = inject(HttpClient);
+  private apiUrl = `${environment.API_URL}/atendimento`;
+
+  consultar(termoBusca?: string): Observable<Atendimento[]> {
+    let url = `${this.apiUrl}/consultar`;
+    let parametros = new HttpParams();
+
+    if (termoBusca) {
+      parametros = parametros.set('termoBusca', termoBusca);
+    }
+
+    return this.http.get<Atendimento[]>(url, { params: parametros });
+  }
+}
