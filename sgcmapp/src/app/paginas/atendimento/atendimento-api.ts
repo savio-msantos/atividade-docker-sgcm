@@ -24,4 +24,14 @@ export class AtendimentoApi {
 
     return this.http.get<Atendimento[]>(url, { params: parametros });
   }
+
+  cancelar(id: number): Observable<void> {
+    let url = `${this.apiUrl}/remover/${id}`;
+    return this.http.delete<void>(url);
+  }
+
+  atualizarStatus(id: number): Observable<string> {
+    let url = `${this.apiUrl}/status/${id}`;
+    return this.http.put<string>(url, null);
+  }
 }

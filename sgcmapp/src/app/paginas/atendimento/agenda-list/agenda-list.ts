@@ -27,10 +27,22 @@ export class AgendaList implements OnInit {
   }
   
   remover(id: number): void {
-    console.log('Remover', id);
+    if (confirm('Confirma cancelamento do agendamento?')) {
+      this.servico.cancelar(id).subscribe({
+        complete: () => {
+          alert('Agendamento cancelado com sucesso.');
+          this.consultar();
+        }
+      });
+    }
   }
 
   atualizarStatus(id: number): void {
-    console.log('Atualizar status', id);
+    if (confirm('Confirma alteração no status do agendamento?')) {
+      this.servico.atualizarStatus(id).subscribe({
+        next: status => alert(`Novo status: ${status}`),
+        complete: () => this.consultar()
+      });
+    }
   }
 }
