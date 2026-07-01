@@ -3,10 +3,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { Atendimento } from '../atendimento';
 import { BarraComandos } from '../../../compartilhado/componentes/barra-comandos/barra-comandos';
 import { AtendimentoApi } from '../atendimento-api';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-agenda-list',
-  imports: [DatePipe, SlicePipe, NgClass, BarraComandos],
+  imports: [DatePipe, SlicePipe, NgClass, BarraComandos, RouterLink],
   templateUrl: './agenda-list.html',
   styles: ``,
 })

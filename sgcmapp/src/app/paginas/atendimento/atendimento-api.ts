@@ -25,6 +25,22 @@ export class AtendimentoApi {
     return this.http.get<Atendimento[]>(url, { params: parametros });
   }
 
+  consultarPorId(id: number): Observable<Atendimento> {
+    let url = `${this.apiUrl}/consultar/${id}`;
+    return this.http.get<Atendimento>(url);
+  }
+
+  salvar(objeto: Atendimento): Observable<number | void> {
+    let url = `${this.apiUrl}`;
+    if (objeto.id) {
+      url += '/atualizar';
+      return this.http.put<void>(url, objeto);
+    } else {
+      url += '/inserir';
+      return this.http.post<number>(url, objeto);
+    }
+  }
+
   cancelar(id: number): Observable<void> {
     let url = `${this.apiUrl}/remover/${id}`;
     return this.http.delete<void>(url);
