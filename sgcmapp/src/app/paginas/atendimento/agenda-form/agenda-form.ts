@@ -8,7 +8,7 @@ import { AtendimentoApi } from '../atendimento-api';
 import { Convenio } from '../../convenio/convenio';
 import { Paciente } from '../../paciente/paciente';
 import { Profissional } from '../../profissional/profissional';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-agenda-form',
@@ -22,11 +22,14 @@ export class AgendaForm implements OnInit {
   private servicoPaciente = inject(PacienteApi);
   private servicoProfissional = inject(ProfissionalApi);
   private roteador = inject(Router);
+  private rota = inject(ActivatedRoute);
 
   registro = signal<Atendimento>(<Atendimento>{});
   convenios = signal<Convenio[]>([]);
   pacientes = signal<Paciente[]>([]);
   profissionais = signal<Profissional[]>([]);
+
+  compararPorId = (a: any, b: any) => (a && b && a.id == b.id) || (!a && !b);
 
   ngOnInit(): void {
     this.servicoConvenio.consultar().subscribe({
@@ -40,6 +43,13 @@ export class AgendaForm implements OnInit {
     this.servicoProfissional.consultar().subscribe({
       next: resposta => this.profissionais.set(resposta)
     });
+
+    const id = this.rota.snapshot.queryParamMap.get('id');
+    if (id) {
+      this.servico.consultarPorId(+id).subscribe({
+        next: resposta => this.registro.set(resposta)
+      });
+    }
   }
 
   salvar(): void {
