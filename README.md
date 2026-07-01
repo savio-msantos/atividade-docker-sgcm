@@ -81,3 +81,20 @@ A demonstração de uso das ferramentas e tecnologias abordadas na capacitação
     - Definir tipos personalizados e union types em TypeScript.
     - Link da atividade: <https://classroom.github.com/a/JmonjTY4>
     - Entrega: 26/06/2026 - 18:00h
+
+2. [GRUPO] Criar componentes para as demais entidades do sistema, implementando os métodos necessários para as operações CRUD, de forma semelhante aos componentes `AgendaForm`, `AgendaList`, além do serviço `AtendimentoApi`, e baseado na [documentação do SGCM](https://github.com/webacademyufac/sgcmdocs).
+
+    - As rotas para `Usuario`, `Especialidade` e `Unidade`, devem iniciar com `/config`.
+      - Exemplo: `/config/usuario-list`
+    - Os componentes que listam os registros devem exibir o componente `BarraComandos` e implementar a funcionalidade de filtro por termo de busca.
+      - O botão "Adicionar" do componente `BarraComandos` deve direcionar para o formulário da respectiva entidade.
+    - O total de registros no rodapé da tabela deve refletir a quantidade de registros exibidos.
+    - Caso não haja registros, deve exibir a mensagem "Nenhum registro encontrado" no rodapé da tabela.
+    - Uma mensagem de confirmação deve ser exibida quando salvar um registro, informando o ID gerado para um novo registro e que o registro foi atualizado com sucesso, e em seguida redirecionar para a tela de listagem.
+      - Uma mensagem também deve ser exibida confirmando a exclusão de um registro.
+    - Os botões "Salvar" e "Cancelar" nos formulários devem redirecionar para a tela de listagem da respectiva entidade.
+    - O componente `AtendimentoList` deve filtrar registros com status `CHEGADA` ou `ATENDIMENTO`.
+      - Quando o status do atendimento for `ATENDIMENTO`, o botão `Iniciar` deve ficar oculto e o botão `Finalizar` deve ser exibido.
+      - Quando o status do atendimento for `CHEGADA`, o botão `Finalizar` deve ficar oculto e o botão `Iniciar` deve ser exibido.
+    - Link da atividade: <https://classroom.github.com/a/XIuQ5yyK>
+    - Entrega: 04/07/2026 - 23:59h
