@@ -8,10 +8,11 @@ import org.springframework.data.jpa.repository.Query;
 public interface AtendimentoRepository extends JpaRepository<Atendimento, Long> {
     @Query("""
         SELECT a FROM Atendimento a
+        LEFT JOIN a.convenio c
         WHERE (:termoBusca IS NULL
         OR a.profissional.nome LIKE %:termoBusca%
         OR a.paciente.nome LIKE %:termoBusca%
-        OR a.convenio.nome LIKE %:termoBusca%
+        OR c.nome LIKE %:termoBusca%
         OR a.profissional.unidade.nome LIKE %:termoBusca%)
         AND (:status IS NULL OR a.status IN :status)
     """)
