@@ -21,7 +21,7 @@
         <td>{{ item.paciente.nome }}</td>
         <td>{{ item.profissional.nome }}</td>
         <td>{{ item.profissional.unidade.nome }}</td>
-        <td>{{ item.convenio.nome }}</td>
+        <td>{{ item.convenio?.nome || 'Sem convênio' }}</td>
         <td>
           <a (click)="atualizarStatus(item.id)"
             class="botao chegada"
