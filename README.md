@@ -98,3 +98,5 @@ A demonstração de uso das ferramentas e tecnologias abordadas na capacitação
       - Quando o status do atendimento for `CHEGADA`, o botão `Finalizar` deve ficar oculto e o botão `Iniciar` deve ser exibido.
     - Link da atividade: <https://classroom.github.com/a/XIuQ5yyK>
     - Entrega: 04/07/2026 - 23:59h
+
+    **Solução:** <https://github.com/webacademyufac/frameworks-front-end-t9/commit/35101ca>
