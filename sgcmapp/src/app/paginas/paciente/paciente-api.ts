@@ -14,11 +14,30 @@ export class PacienteApi {
   consultar(termoBusca?: string): Observable<Paciente[]> {
     let url = `${this.apiUrl}/consultar`;
     let parametros = new HttpParams();
-
     if (termoBusca) {
       parametros = parametros.set('termoBusca', termoBusca);
     }
-
     return this.http.get<Paciente[]>(url, { params: parametros });
+  }
+
+  consultarPorId(id: number): Observable<Paciente> {
+    let url = `${this.apiUrl}/consultar/${id}`;
+    return this.http.get<Paciente>(url);
+  }
+
+  salvar(objeto: Paciente): Observable<number | void> {
+    let url = `${this.apiUrl}`;
+    if (objeto.id) {
+      url += '/atualizar';
+      return this.http.put<void>(url, objeto);
+    } else {
+      url += '/inserir';
+      return this.http.post<number>(url, objeto);
+    }
+  }
+
+  remover(id: number): Observable<void> {
+    let url = `${this.apiUrl}/remover/${id}`;
+    return this.http.delete<void>(url);
   }
 }
