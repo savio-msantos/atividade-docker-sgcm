@@ -1,0 +1,49 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: sgcm_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sgcm
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./sgcmapi
+    container_name: sgcm_api
+    environment:
+      DB_NAME: sgcm 
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_HOST: db
+      DB_PORT: 3306
+      SERVER_PORT: 9000
+      DDL_AUTO: create-drop
+    ports:
+      - "9000:9000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build: ./sgcmapp
+    container_name: sgcm_app
+    volumes:
+      - ./sgcmapp:/app
+      - /app/node_modules
+    ports:
+      - "4200:4200"
+    depends_on:
+      - api
+    command: npm start -- --host 0.0.0.0 --port 4200 --poll 2000
+
+volumes:
+  mysql_data:
